@@ -1,0 +1,10 @@
+# Vue Router (history modu) için: var olmayan her adresi index.html'e yönlendir.
+# Böylece /projeler/social-media/ gibi adresler doğrudan açılınca da çalışır.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
